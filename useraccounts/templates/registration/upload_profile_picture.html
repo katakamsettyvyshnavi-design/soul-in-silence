@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Profile Picture | SOUL IN SILENCE</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f3e8ff, #fce7f3);
+            padding: 20px;
+        }
+
+        .upload-card {
+            width: 100%;
+            max-width: 450px;
+            background: white;
+            padding: 40px;
+            border-radius: 22px;
+            text-align: center;
+            box-shadow: 0 12px 35px rgba(100, 50, 120, 0.15);
+        }
+
+        .brand {
+            color: #9333ea;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            color: #a855f7;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            color: #7e22ce;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px dashed #c084fc;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            background: #faf5ff;
+            font-family: inherit;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #9333ea, #ec4899);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #9333ea;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: #7e22ce;
+        }
+
+        .error {
+            color: #dc2626;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        footer {
+            margin-top: 28px;
+            color: #999;
+            font-size: 11px;
+        }
+
+        @media (max-width: 480px) {
+            .upload-card {
+                padding: 28px 22px;
+            }
+
+            h1 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="upload-card">
+
+        <div class="brand">SOUL IN SILENCE</div>
+
+        <div class="tagline">
+            THINK • EXPRESS • CONNECT
+        </div>
+
+        <h1>Update Profile Picture</h1>
+
+        <p>Choose a photo to personalize your SOUL IN SILENCE profile.</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <div class="error">
+                    {{ form.errors }}
+                </div>
+            {% endif %}
+
+            {{ form.profile_picture }}
+
+            <button type="submit">Upload Picture</button>
+        </form>
+
+        <a href="{% url 'dashboard' %}" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+        <footer>
+            © 2026 SOUL IN SILENCE 💜
+        </footer>
+
+    </div>
+
+</body>
+</html>

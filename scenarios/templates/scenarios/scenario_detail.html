@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scenario Details | SOUL IN SILENCE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --purple: #9333ea;
+    --purple-dark: #7e22ce;
+    --purple-light: #f5eaff;
+    --pink: #ec4899;
+    --pink-dark: #db2777;
+    --pink-light: #fce7f3;
+    --dark: #34204d;
+    --muted: #82738f;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #faf5ff;
+    color: var(--dark);
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(110deg, #7e22ce, #c026d3, #ec4899);
+    color: white;
+    padding: 19px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 5px 25px rgba(126,34,206,.15);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.logo span {
+    color: #ffd1ef;
+}
+
+.nav-links {
+    display: flex;
+    gap: 12px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 17px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    background: rgba(255,255,255,.2);
+}
+
+/* MAIN CONTAINER */
+
+.page-container {
+    max-width: 1120px;
+    margin: 45px auto;
+    padding: 0 22px;
+}
+
+/* SCENARIO BANNER */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #7e22ce, #b832d5 65%, #ec4899);
+    color: white;
+    padding: 55px 45px;
+    border-radius: 25px;
+    margin-bottom: 35px;
+    box-shadow: 0 15px 40px rgba(126,34,206,.2);
+    animation: fadeUp .7s ease;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50%;
+    right: -70px;
+    top: -110px;
+    box-shadow: 0 0 0 35px rgba(255,255,255,.05),
+                0 0 0 70px rgba(255,255,255,.04);
+}
+
+.hero-label {
+    display: inline-block;
+    background: rgba(255,255,255,.2);
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(27px, 4vw, 42px);
+    line-height: 1.35;
+    max-width: 850px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero p {
+    margin-top: 18px;
+    line-height: 1.8;
+    color: #fff0fa;
+    max-width: 650px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-bottom {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #ffe1f3;
+}
+
+/* SECTION CARDS */
+
+.section-card {
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 27px;
+    border: 1px solid #f0ddfa;
+    box-shadow: 0 8px 30px rgba(126,34,206,.055);
+    animation: fadeUp .7s ease both;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.section-card:hover {
+    box-shadow: 0 13px 35px rgba(192,38,211,.12);
+    transform: translateY(-2px);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.section-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: var(--purple-light);
+    font-size: 22px;
+}
+
+.section-heading h2 {
+    color: #8526c7;
+    font-size: 22px;
+}
+
+.section-description {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* MESSAGES */
+
+.message {
+    background: #fce7f3;
+    color: #a21caf;
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--pink);
+}
+
+/* VOTING */
+
+.vote-layout {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.vote-form label {
+    display: block;
+    color: #8526c7;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 11px;
+}
+
+.vote-form input,
+.vote-form textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #eadcf5;
+    border-radius: 12px;
+    background: #fdfaff;
+    font: inherit;
+    font-size: 14px;
+    margin-bottom: 20px;
+    outline: none;
+    transition: .3s;
+}
+
+.vote-form input:focus,
+.vote-form textarea:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 4px rgba(168,85,247,.1);
+}
+
+.vote-form textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+/* BUTTON */
+
+.primary-button {
+    display: inline-block;
+    border: none;
+    background: linear-gradient(110deg, #9333ea, #ec4899);
+    color: white;
+    padding: 14px 25px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 7px 18px rgba(192,38,211,.2);
+}
+
+.primary-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 11px 24px rgba(192,38,211,.28);
+}
+
+/* VOTE NOTE */
+
+.vote-note {
+    background: linear-gradient(145deg, #f5eaff, #fce7f3);
+    padding: 30px;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.vote-note .big-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.vote-note h3 {
+    color: #a21caf;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.vote-note p {
+    color: #82738f;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* RESULTS */
+
+.results-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: #f5eaff;
+    margin: 20px 0 25px;
+}
+
+.results-summary span {
+    color: #82738f;
+    font-size: 13px;
+}
+
+.results-summary strong {
+    color: #9333ea;
+    font-size: 23px;
+}
+
+.result-item {
+    padding: 18px;
+    background: #fdfaff;
+    border: 1px solid #eee0f6;
+    border-radius: 14px;
+    margin-bottom: 15px;
+    transition: .3s;
+}
+
+.result-item:hover {
+    border-color: #e9a5d0;
+    background: #fffaff;
+}
+
+.result-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #62456f;
+    font-weight: 700;
+}
+
+.result-info strong:last-child {
+    color: #db2777;
+    white-space: nowrap;
+}
+
+.progress {
+    width: 100%;
+    height: 12px;
+    background: #f0e4f5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #9333ea, #ec4899);
+    border-radius: 20px;
+    animation: growBar 1.2s ease forwards;
+}
+
+.vote-count {
+    display: block;
+    color: #96869f;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* PERSPECTIVES */
+
+.perspective-form {
+    margin-top: 15px;
+}
+
+.perspective-card {
+    background: linear-gradient(120deg, #f5eaff, #fff0f7);
+    border: 1px solid #f0d9ed;
+    border-left: 5px solid #ec4899;
+    border-radius: 15px;
+    padding: 23px;
+    margin-top: 17px;
+    transition: .3s;
+}
+
+.perspective-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 8px 22px rgba(192,38,211,.1);
+}
+
+.perspective-user {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.perspective-user strong {
+    color: #a21caf;
+    font-size: 15px;
+}
+
+.perspective-user small {
+    color: #96869f;
+    font-size: 12px;
+}
+
+.choice-label {
+    display: inline-block;
+    margin-top: 17px;
+    padding: 7px 12px;
+    background: #fce7f3;
+    color: #be185d;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.perspective-card p {
+    color: #67546f;
+    line-height: 1.8;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* EMPTY MESSAGE */
+
+.empty-message {
+    padding: 30px 20px;
+    text-align: center;
+    background: #faf5ff;
+    border: 1px dashed #d8b4fe;
+    border-radius: 14px;
+    color: #82738f;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    background: #35104f;
+    color: #f3dffb;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 55px;
+    font-size: 13px;
+}
+
+footer strong {
+    color: #f9a8d4;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes growBar {
+    from {
+        width: 0;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 760px) {
+    header {
+        padding: 16px 5%;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .nav-links {
+        gap: 2px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+        padding: 9px;
+    }
+
+    .page-container {
+        margin-top: 25px;
+        padding: 0 14px;
+    }
+
+    .hero {
+        padding: 35px 25px;
+    }
+
+    .section-card {
+        padding: 23px 19px;
+    }
+
+    .vote-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .vote-note {
+        padding: 24px;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SOUL <span>IN SILENCE</span></div>
+
+    <nav class="nav-links">
+        <a href="{% url 'scenario_list' %}">← Home</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main class="page-container">
+
+    <section class="hero">
+        <div class="hero-label">✦ THINK BEYOND LIMITS</div>
+
+        <h1>{{ scenario.whatif }}</h1>
+
+        <p>
+            Every situation brings a choice. Every choice creates a story.
+            Explore your thoughts, express your opinion and discover
+            different perspectives.
+        </p>
+
+        <div class="hero-bottom">
+            <span>💗</span>
+            <span>Your voice matters. Your perspective counts.</span>
+        </div>
+    </section>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <section class="section-card">
+
+        <div class="section-heading">
+            <div class="section-icon">🗳️</div>
+            <h2>Make Your Choice</h2>
+        </div>
+
+        <p class="section-description">
+            If you were in this situation, what would you choose?
+            Cast your vote and let your opinion be counted.
+        </p>
+
+        <div class="vote-layout">
+
+            <div>
+                <form class="vote-form"
+                      method="POST"
+                      action="{% url 'cast_vote' scenario.id %}">
+
+                    {% csrf_token %}
+
+                    <label for="vote-choice">YOUR DECISION</label>
+
+                    <input
+                        type="text"
+                        id="vote-choice"
+                        name="choice"
+                        placeholder="Write the option you would choose..."
+                        required
+                    >
+
+                    <button type="submit" class="primary-button">
+                        Submit My Vote →
+                    </button>
+
+                </form>
+            </div>
+
+            <div class="vote-note">
+                <div class="big-icon">💡</div>
+                <h3>Every Opinion Matters</h3>
+
+                <p>
+                    There is no single way to see a situation.
+                    Share your decision and discover how the community thinks.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section-card">
+
+        <div class="section-heading">
+            <div class="section-icon">📊</div>
+            <h2>Community Voting Results</h2>
+        </div>
+
+        <p class="section-description">
+            See how people have voted and explore the different choices
+            made by the community.
+        </p>
+
+        <div class="results-summary">
+            <span>TOTAL COMMUNITY VOTES</span>
+            <strong>{{ total_votes }}</strong>
+        </div>
+
+        {% if results %}
+
+            {% for result in results %}
+
+                <div class="result-item">
+
+                    <div class="result-info">
+                        <span>{{ result.choice }}</span>
+                        <strong>{{ result.percentage }}%</strong>
+                    </div>
+
+                    <div class="progress">
+                        <div class="bar"
+                             style="width: {{ result.percentage }}%;">
+                        </div>
+                    </div>
+
+                    <small class="vote-count">
+                        {{ result.total }} vote(s)
+                    </small>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-message">
+                <div style="font-size:35px; margin-bottom:10px;">📊</div>
+                No votes have been submitted yet.
+                Be the first to share your decision!
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    <section class="section-card">
+
+        <div class="section-heading">
+            <div class="section-icon">💭</div>
+            <h2>Share Your Perspective</h2>
+        </div>
+
+        <p class="section-description">
+            A choice tells us what you decided.
+            Your reasoning tells us why.
+            Share your thoughts with the community.
+        </p>
+
+        <form class="vote-form perspective-form"
+              method="POST"
+              action="{% url 'add_perspective' scenario.id %}">
+
+            {% csrf_token %}
+
+            <label for="perspective-choice">
+                YOUR CHOICE / OPINION
+            </label>
+
+            <input
+                type="text"
+                id="perspective-choice"
+                name="choice"
+                placeholder="What would you choose?"
+                required
+            >
+
+            <label for="reasoning">
+                EXPLAIN YOUR REASONING
+            </label>
+
+            <textarea
+                id="reasoning"
+                name="reasoning"
+                placeholder="Tell us why you made this choice..."
+                required
+            ></textarea>
+
+            <button type="submit" class="primary-button">
+                Share My Perspective 💗
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="section-card">
+
+        <div class="section-heading">
+            <div class="section-icon">🌟</div>
+            <h2>Voices of the Community</h2>
+        </div>
+
+        <p class="section-description">
+            Different minds bring different ideas.
+            Read what others think about this situation.
+        </p>
+
+        {% if perspectives %}
+
+            {% for perspective in perspectives %}
+
+                <div class="perspective-card">
+
+                    <div class="perspective-user">
+
+                        <strong>
+                            👤 {{ perspective.user.username }}
+                        </strong>
+
+                        <small>
+                            {{ perspective.created_at|date:"d M Y, h:i A" }}
+                        </small>
+
+                    </div>
+
+                    <span class="choice-label">
+                        CHOICE: {{ perspective.choice }}
+                    </span>
+
+                    <p>{{ perspective.reasoning }}</p>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-message">
+                <div style="font-size:35px; margin-bottom:10px;">💗</div>
+                No perspectives shared yet.
+                <br>
+                Be the first person to share your thoughts!
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+<footer>
+    <strong>SOUL IN SILENCE</strong>
+
+    <p style="margin-top:9px;">
+        Think differently. Speak freely. Respect every perspective.
+    </p>
+
+    <p style="margin-top:12px;">
+        © 2026 SOUL IN SILENCE | Every Perspective Matters.
+    </p>
+</footer>
+
+</body>
+</html>

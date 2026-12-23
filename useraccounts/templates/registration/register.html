@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join SOUL IN SILENCE</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f3e8ff, #fce7f3);
+            padding: 20px;
+        }
+
+        .register-card {
+            background: white;
+            width: 100%;
+            max-width: 440px;
+            padding: 40px;
+            border-radius: 22px;
+            box-shadow: 0 12px 40px rgba(126, 34, 206, 0.15);
+        }
+
+        .brand {
+            text-align: center;
+            color: #7e22ce;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .brand span {
+            color: #db2777;
+        }
+
+        h1 {
+            text-align: center;
+            color: #7e22ce;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #806b91;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            color: #542078;
+            font-weight: 600;
+            margin: 15px 0 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e9d5ff;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #9333ea;
+            box-shadow: 0 0 5px #e9d5ff;
+        }
+
+        .helptext {
+            display: block;
+            color: #806b91;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .errorlist {
+            color: #dc2626;
+            font-size: 13px;
+            margin: 5px 0;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #9333ea, #db2777);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            color: #806b91;
+        }
+
+        .login-link a {
+            color: #9333ea;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        @media (max-width: 480px) {
+            .register-card {
+                padding: 30px 22px;
+            }
+
+            .brand {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-card">
+
+        <div class="brand">
+            SOUL <span>IN SILENCE</span>
+        </div>
+
+        <h1>Create Your Account</h1>
+
+        <p class="subtitle">
+            Every Silent Thought Deserves a Voice.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                    <span class="helptext">
+                        {{ field.help_text|safe }}
+                    </span>
+                {% endif %}
+
+                {{ field.errors }}
+            {% endfor %}
+
+            <button type="submit">Create Account</button>
+        </form>
+
+        <p class="login-link">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

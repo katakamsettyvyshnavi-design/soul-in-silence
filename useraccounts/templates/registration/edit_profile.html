@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile | SOUL IN SILENCE</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #faf7ff;
+            color: #302044;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(90, 40, 130, 0.06);
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: #7928ca;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #ed65b5;
+        }
+
+        header a {
+            color: #7928ca;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 55px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 22px;
+            box-shadow: 0 10px 35px rgba(90, 40, 130, 0.08);
+        }
+
+        h1 {
+            color: #7928ca;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #88769a;
+            margin-bottom: 30px;
+        }
+
+        .form-field {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #512276;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e5d5f2;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #a34bd4;
+            box-shadow: 0 0 0 3px rgba(163, 75, 212, 0.1);
+        }
+
+        .errors {
+            color: #d93670;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .helptext {
+            display: block;
+            color: #88769a;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .messages {
+            padding: 12px;
+            margin-bottom: 20px;
+            background: #fff0f7;
+            color: #7928ca;
+            border-radius: 10px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        button, .cancel {
+            padding: 12px 23px;
+            border-radius: 25px;
+            border: none;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        button {
+            background: linear-gradient(135deg, #7928ca, #ed65b5);
+            color: white;
+        }
+
+        .cancel {
+            background: #f3eafa;
+            color: #7928ca;
+        }
+
+        footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 25px;
+            color: #927da3;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            header a {
+                font-size: 12px;
+            }
+
+            .container {
+                padding: 25px;
+            }
+
+            .buttons button,
+            .buttons .cancel {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SOUL <span>IN SILENCE</span></div>
+    <a href="{% url 'dashboard' %}">← Back to Dashboard</a>
+</header>
+
+<main class="container">
+
+    <h1>✏️ Edit My Profile</h1>
+    <p class="subtitle">Update your personal information below.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="messages">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="form-field">
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                    <span class="helptext">{{ field.help_text }}</span>
+                {% endif %}
+
+                {% for error in field.errors %}
+                    <div class="errors">{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        {% for error in form.non_field_errors %}
+            <div class="errors">{{ error }}</div>
+        {% endfor %}
+
+        <div class="buttons">
+            <button type="submit">Save Changes</button>
+            <a href="{% url 'dashboard' %}" class="cancel">Cancel</a>
+        </div>
+    </form>
+
+</main>
+
+<footer>
+    © 2026 SOUL IN SILENCE — Every Silent Thought Deserves a Voice. 💜
+</footer>
+
+</body>
+</html>

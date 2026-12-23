@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard | SOUL IN SILENCE</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #faf7ff;
+            color: #302044;
+        }
+
+        header {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(90, 40, 130, 0.06);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: #7928ca;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #ed65b5;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-actions a {
+            text-decoration: none;
+            color: #7928ca;
+            font-weight: 600;
+        }
+
+        .logout {
+            background: linear-gradient(135deg, #8e35d5, #ed65b5);
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: inherit;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 45px auto;
+            padding: 0 22px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #7928ca, #c44fd2, #f078b9);
+            color: white;
+            padding: 45px;
+            border-radius: 25px;
+            margin-bottom: 35px;
+            box-shadow: 0 15px 35px rgba(150, 60, 190, 0.2);
+            animation: fadeUp 0.7s ease;
+        }
+
+        .welcome h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            opacity: 0.92;
+            margin-bottom: 25px;
+        }
+
+        .explore-btn {
+            display: inline-block;
+            background: white;
+            color: #842dc5;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .explore-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(50, 10, 80, 0.2);
+        }
+
+        .section-title {
+            font-size: 23px;
+            margin-bottom: 20px;
+            color: #512276;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 28px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(90, 40, 130, 0.07);
+            border: 1px solid #f0e4fa;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(120, 40, 190, 0.12);
+        }
+
+        .stat-card p {
+            color: #88769a;
+            font-weight: 500;
+        }
+
+        .stat-card h2 {
+            font-size: 38px;
+            color: #8d35cc;
+            margin-top: 8px;
+        }
+
+        .activity-section {
+            background: white;
+            padding: 28px;
+            border-radius: 22px;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 25px rgba(90, 40, 130, 0.06);
+        }
+
+        .activity-item {
+            padding: 20px;
+            border-radius: 15px;
+            background: #fbf7ff;
+            border-left: 4px solid #c15bd9;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        .activity-item:hover {
+            transform: translateX(5px);
+            background: #f7efff;
+        }
+
+        .activity-item h3 {
+            color: #642b91;
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .activity-item p {
+            color: #665574;
+            margin: 5px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .activity-item small {
+            display: block;
+            margin-top: 10px;
+            color: #a18eaf;
+        }
+
+        .empty {
+            color: #9887a5;
+            background: #fbf8ff;
+            padding: 22px;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .quick-navigation {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .quick-navigation a {
+            text-decoration: none;
+            background: linear-gradient(135deg, #7928ca, #ed65b5);
+            color: white;
+            padding: 12px 22px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .quick-navigation a:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(120, 40, 190, 0.2);
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #7928ca, #ed65b5);
+            color: white;
+            text-decoration: none;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            box-shadow: 0 5px 18px rgba(120, 40, 190, 0.3);
+            transition: 0.3s;
+            z-index: 1000;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #927da3;
+            margin-top: 40px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 18px 5%;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .header-actions {
+                gap: 10px;
+            }
+
+            .header-actions a {
+                font-size: 12px;
+            }
+
+            .logout {
+                padding: 9px 15px;
+                font-size: 12px;
+            }
+
+            .welcome {
+                padding: 30px 22px;
+            }
+
+            .welcome h1 {
+                font-size: 25px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .activity-section {
+                padding: 20px;
+            }
+
+            .quick-navigation a {
+                font-size: 12px;
+                padding: 11px 15px;
+            }
+
+            .explore-btn {
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<a href="#top" class="back-to-top" title="Back to Top">
+    ↑
+</a>
+
+<header>
+    <div class="logo">SOUL <span>IN SILENCE</span></div>
+
+    <div class="header-actions">
+        <a href="{% url 'scenario_list' %}">Home</a>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout">Logout</button>
+        </form>
+    </div>
+</header>
+
+<main class="container" id="top">
+
+    <!-- WELCOME SECTION -->
+    <section class="welcome">
+        <h1>Welcome back, {{ user.username }}! 👋</h1>
+
+        <p>
+            Your thoughts matter. Your feelings matter.
+            Explore meaningful scenarios, share your voice
+            and discover different perspectives.
+        </p>
+
+        <a href="{% url 'scenario_list' %}" class="explore-btn">
+            Explore Perspectives →
+        </a>
+    </section>
+
+    <!-- MY PROFILE -->
+    <section class="activity-section">
+
+        <h2 class="section-title">👤 My Profile</h2>
+
+        <div style="text-align:center; margin-bottom:25px;">
+
+            {% if user.profile_picture %}
+                <img src="{{ user.profile_picture.url }}"
+                     alt="Profile Picture"
+                     style="width:130px; height:130px; border-radius:50%;
+                     object-fit:cover; border:5px solid #edc5fa;">
+            {% else %}
+                <div style="width:130px; height:130px; border-radius:50%;
+                     background:#f3e8ff; display:flex; align-items:center;
+                     justify-content:center; font-size:55px; margin:auto;">
+                    👤
+                </div>
+            {% endif %}
+
+            <br><br>
+
+            <a href="{% url 'upload_profile_picture' %}"
+               class="explore-btn"
+               style="background:linear-gradient(135deg,#7928ca,#ed65b5);
+               color:white;">
+                Change Profile Picture
+            </a>
+
+            <a href="{% url 'password_change' %}"
+               class="explore-btn"
+               style="background:linear-gradient(135deg,#7928ca,#ed65b5);
+               color:white; margin-left:8px;">
+                🔐 Change Password
+            </a>
+
+        </div>
+
+        <div class="activity-item">
+            <h3>Username</h3>
+            <p>{{ user.username }}</p>
+        </div>
+
+        <div class="activity-item">
+            <h3>Email Address</h3>
+            <p>{{ user.email|default:"Not provided" }}</p>
+        </div>
+
+        <div class="activity-item">
+            <h3>Member Since</h3>
+            <p>{{ user.date_joined|date:"d M Y" }}</p>
+        </div>
+
+        <a href="{% url 'edit_profile' %}" class="explore-btn">
+            Edit My Profile
+        </a>
+
+    </section>
+
+    <!-- ACTIVITY STATISTICS -->
+    <h2 class="section-title">Your Activity Overview</h2>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>🗳️ Total Votes</p>
+            <h2>{{ total_votes }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>💬 Perspectives Shared</p>
+            <h2>{{ total_perspectives }}</h2>
+        </div>
+
+    </section>
+
+    <!-- QUICK NAVIGATION -->
+    <div class="quick-navigation">
+        <a href="#voting-history">🗳️ Voting History</a>
+        <a href="#shared-perspectives">💬 Shared Perspectives</a>
+    </div>
+
+    <!-- VOTING HISTORY -->
+    <section class="activity-section" id="voting-history">
+
+        <h2 class="section-title">🗳️ Your Voting History</h2>
+
+        {% if votes %}
+            {% for vote in votes %}
+                <div class="activity-item">
+                    <h3>{{ vote.scenario.whatif }}</h3>
+                    <p>Your choice: <strong>{{ vote.choice }}</strong></p>
+                    <small>{{ vote.created_at|date:"d M Y, h:i A" }}</small>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty">
+                You haven't voted on any scenarios yet.
+                Start exploring!
+            </div>
+        {% endif %}
+
+    </section>
+
+    <!-- SHARED PERSPECTIVES -->
+    <section class="activity-section" id="shared-perspectives">
+
+        <h2 class="section-title">💬 Your Shared Perspectives</h2>
+
+        {% if perspectives %}
+            {% for perspective in perspectives %}
+                <div class="activity-item">
+                    <h3>{{ perspective.scenario.whatif }}</h3>
+                    <p>Your choice: <strong>{{ perspective.choice }}</strong></p>
+                    <p>Your reasoning: {{ perspective.reasoning }}</p>
+                    <small>{{ perspective.created_at|date:"d M Y, h:i A" }}</small>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty">
+                You haven't shared any perspectives yet.
+                Your thoughts deserve to be heard!
+            </div>
+        {% endif %}
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 SOUL IN SILENCE — Every Voice Matters 💜
+</footer>
+
+</body>
+</html>
