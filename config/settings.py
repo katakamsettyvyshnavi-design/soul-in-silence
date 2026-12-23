@@ -34,6 +34,9 @@ ALLOWED_HOSTS = os.getenv(
     'ALLOWED_HOSTS',
     '127.0.0.1,localhost'
 ).split(',')
+CSRF_TRUSTED_ORIGINS = [
+    'https://soul-in-silence-web.onrender.com',
+]
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
     SECURE_SSL_REDIRECT = True
