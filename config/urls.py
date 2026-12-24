@@ -23,12 +23,12 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('votes/', include('votes.urls')),
+    path('', include('responses.urls')),
     path('accounts/', include('django.contrib.auth.urls')),
     path('', include('useraccounts.urls')),
     path('', include('perspectives.urls')),
     path('', include('scenarios.urls')),
 ]
-
 if settings.DEBUG:
     urlpatterns += static(
         settings.MEDIA_URL,

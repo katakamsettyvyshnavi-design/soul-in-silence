@@ -1,11 +1,22 @@
 
-from django.shortcuts import get_object_or_404, redirect
+from django.shortcuts import get_object_or_404, redirect, render
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 
 from scenarios.models import Scenario
 from .models import Vote
 
+@login_required
+def voting_history(request):
+    votes = Vote.objects.filter(
+        user=request.user
+    ).select_related('scenario').order_by('-created_at')
+
+    return render(
+        request,
+        'votes/voting_history.html',
+        {'votes': votes}
+    )
 
 @login_required
 def cast_vote(request, scenario_id):
@@ -29,3 +40,4 @@ def cast_vote(request, scenario_id):
         return redirect('scenario_detail', scenario_id=scenario.id)
 
     return redirect('scenario_list')
+
